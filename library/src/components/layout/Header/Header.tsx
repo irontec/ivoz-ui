@@ -107,7 +107,7 @@ export default function Header(props: headerProps): JSX.Element {
               >
                 Powered by <Logo />
               </Box>
-              <p>©2025 Irontec | All rights reserved</p>
+              <p>©{new Date().getFullYear()} Irontec | All rights reserved</p>
             </DialogContent>
             <DialogActions>
               <SolidButton onClick={handleModal} sx={{ width: '100%' }}>

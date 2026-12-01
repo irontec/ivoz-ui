@@ -43,6 +43,7 @@
   "Sign In": "Sartu",
   "Starts with": "honekin hasten da",
   "This change will affect": "Aldaketa honek eragingo dio",
+  "Toggle side menu": "Erakutsi edo ezkutatu alboko menua",
   "True": "Egia",
   "Type to load more options": "Idatzi aukera gehiago kargatzeko",
   "Type to search": "Idatzi bilatzeko",
@@ -58,7 +59,5 @@
   "entities": "entitateak",
   "invalid pattern": "Eredu baliogabea",
   "required value": "Balio beharrezkoa",
-  "settings": "Ezarpenak",
-  "Version": "Bertsioa",
-  "{{username}} account settings": "{{username}} kontuaren ezarpenak"
+  "Version": "Bertsioa"
 }

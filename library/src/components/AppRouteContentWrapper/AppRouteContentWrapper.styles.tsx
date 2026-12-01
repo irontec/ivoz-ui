@@ -3,13 +3,10 @@ import AppRouteContentWrapper from './AppRouteContentWrapper';
 
 export const StyledAppRouteContentWrapper = styled(AppRouteContentWrapper)(
   () => {
-    const baseUrl = process.env.BASE_URL || '/';
-
     return {
       '& .app-wrapper': {
         height: '100vh',
         backgroundColor: 'var(--color-background)',
-        backgroundImage: `url('${baseUrl}/assets/img/bg-noise.png')`,
         display: 'flex',
         flexDirection: 'column',
       },
@@ -33,13 +30,21 @@ export const StyledAppRouteContentWrapper = styled(AppRouteContentWrapper)(
         minHeight: 0,
         overflow: 'auto',
         padding: 'var(--spacing-md)',
-        paddingInline: 'clamp(var(--spacing-md), 2vw, var(--spacing-xxl))',
         transition: 'var(--transition-all-1)',
         '& > header:not(:has(*:not(:empty)))': {
           display: 'none',
         },
         '& > section': {
           flexGrow: 1,
+        },
+        '& > section:has(.empty-state)': {
+          display: 'flex',
+          flexDirection: 'column',
+        },
+        '& > section > div:has(> .empty-state)': {
+          flex: 1,
+          display: 'flex',
+          flexDirection: 'column',
         },
       },
     };

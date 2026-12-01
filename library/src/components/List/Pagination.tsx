@@ -7,6 +7,7 @@ import { getI18n } from 'react-i18next';
 import { useStoreState, useStoreActions } from '../../store';
 import { ROUTE_ITEMS_PER_PAGE_KEY, ROUTE_PAGE_KEY } from '../../store/route';
 import { CriteriaFilterValue } from './Filter/ContentFilterDialog';
+import { getTotalItems } from './List.helpers';
 
 interface ContentTablePaginationProps {
   listRef: RefObject<any>;
@@ -23,7 +24,7 @@ export default function Pagination(
   const page = useStoreState((state) => state.route.page);
   const i18n = getI18n();
 
-  const recordCount = parseInt(headers['x-total-items'] ?? 0, 10);
+  const recordCount = getTotalItems(headers);
   const locale = i18n.language.replace('-', '');
 
   const replaceInQueryStringCriteria = useStoreActions((actions) => {

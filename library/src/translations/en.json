@@ -59,5 +59,6 @@
   "entities": "entities",
   "invalid pattern": "invalid pattern",
   "required value": "required value",
-  "Version": "Version"
+  "Version": "Version",
+  "No results found": "No results found"
 }

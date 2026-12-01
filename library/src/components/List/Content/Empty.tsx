@@ -43,7 +43,9 @@ export const Empty = (props: EmptyProps): JSX.Element => {
       }}
       unmountOnExit
     >
-      <section className={className}>
+      <section
+        className={className ? `${className} empty-state` : 'empty-state'}
+      >
         <img src='assets/img/empty.svg' alt='' />
         <h3>{_('No {{entity}} yet', { entity: pluralTitle })}</h3>
         <p>

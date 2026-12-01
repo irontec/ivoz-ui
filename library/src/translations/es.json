@@ -59,7 +59,6 @@
   "entities": "entidades",
   "invalid pattern": "Patrón invalido",
   "required value": "valor requerido",
-  "settings": "Configuración",
   "Version": "Versión",
-  "{{username}} account settings": "Configuración de cuenta de {{username}}"
+  "No results found": "No se han encontrado resultados"
 }

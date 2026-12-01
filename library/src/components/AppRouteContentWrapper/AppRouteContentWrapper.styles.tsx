@@ -31,6 +31,15 @@ export const StyledAppRouteContentWrapper = styled(AppRouteContentWrapper)(
         '& > section': {
           flexGrow: 1,
         },
+        '& > section:has(.empty-state)': {
+          display: 'flex',
+          flexDirection: 'column',
+        },
+        '& > section > div:has(> .empty-state)': {
+          flex: 1,
+          display: 'flex',
+          flexDirection: 'column',
+        },
       },
     };
   }

@@ -313,7 +313,8 @@ const List = function (props: ListProps) {
   }
 
   const empty =
-    (!rows || rows.length === 0) && queryStringCriteria.length === 0;
+    (!rows || rows.length === 0) &&
+    !queryStringCriteria.some((criteria) => !criteria.name.startsWith('_'));
 
   return (
     <div className={className}>

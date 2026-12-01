@@ -1,170 +1,141 @@
 .sidemenu {
-  background-color: var(--color-background-elevated);
-  width: 300px;
-  color: var(--color-text);
-  z-index: 2;
-  transition: var(--transition-all-1);
-  padding: 0;
+  box-sizing: border-box;
+  width: 250px;
+  height: 100%;
+  flex-shrink: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-md);
-  box-shadow: var(--elevation-sidemenu);
-
-  overflow: auto;
-
-  height: 100%;
-
-  .menu-header {
-    padding: var(--spacing-md);
-    display: flex;
-    justify-content: space-between;
-
-    img {
-      transition: var(--transition-all-1);
-      height: 40px;
-      padding-left: 9px;
-    }
-  }
+  padding: var(--spacing-sm) 0;
+  overflow: hidden auto;
+  background-color: var(--color-background-elevated);
+  border-inline-end: 1px solid var(--color-border);
+  color: var(--color-text);
+  transition: width 0.3s ease-out;
 
   .link-container {
-    overflow-x: hidden;
     display: flex;
     flex-direction: column;
-    gap: var(--spacing-md);
+    gap: 3px;
+    padding-inline: 12px;
 
-    > .MuiListItemButton-root,
-    > div > .MuiListItemButton-root {
-      background: none;
-      padding-block: var(--spacing-xs);
-      padding-inline-start: var(--spacing-xl);
-      flex-grow: 0;
-      span {
-        font-size: 1rem;
-      }
-    }
-
-    > .MuiListItemButton-root.Mui-selected,
-    > div:has(.Mui-selected) > .MuiListItemButton-root {
-      color: var(--color-primary);
-      position: relative;
-
-      &::after {
-        content: '';
-        width: 10px;
-        height: 100%;
-        background: currentColor;
-        position: absolute;
-        right: 0;
-        border-radius: var(--radius-md) 0 0 var(--radius-md);
-      }
-
-      &:hover {
-        background: none;
-      }
-
-      .MuiTypography-root {
-        font-weight: bold;
-      }
-    }
-    > div > .MuiCollapse-vertical {
-      border-inline-start: 1px solid var(--color-border);
-      margin-inline-start: 44px;
-
-      padding-inline-end: var(--spacing-md);
-      padding-inline-start: var(--spacing-xxl);
-
-      transition: var(--transition-all-1) !important;
-    }
-
-    > div > .MuiCollapse-vertical {
-      border-inline-start: 0px solid transparent;
-      margin-inline-start: 0;
-
-      padding-inline-end: var(--spacing-md);
-      padding-inline-start: var(--spacing-md);
-    }
-  }
-
-  .MuiCollapse-vertical {
-    .MuiListItemIcon-root {
-      display: none;
-    }
-
-    .MuiListItemText-root {
-      transition: var(--transition-all-1);
+    > * {
+      flex-shrink: 0;
     }
 
     .MuiListItemButton-root {
-      border-radius: var(--radius-md);
+      position: relative;
+      flex-grow: 0;
+      height: 40px;
+      gap: 12px;
+      padding: 0 12px 0 15px;
+      border-radius: 6px;
       background: none;
-      margin-block: var(--spacing-sm);
+
+      &:hover {
+        background-color: var(--color-button);
+      }
     }
 
-    .Mui-selected {
+    .MuiListItemIcon-root {
+      min-width: 0;
+      color: currentColor;
+
+      > span {
+        display: flex;
+      }
+
+      svg {
+        width: 18px;
+        height: 18px;
+        margin: 0;
+      }
+    }
+
+    .MuiListItemText-root {
+      margin: 0;
+      white-space: nowrap;
+
+      span {
+        display: block;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-size: 13.5px;
+        font-weight: 500;
+      }
+    }
+
+    .MuiListItemButton-root.has-active {
+      color: var(--color-primary);
+
+      .MuiTypography-root {
+        font-weight: 600;
+      }
+    }
+
+    .MuiListItemButton-root.Mui-selected {
       color: var(--color-primary);
       background-color: var(--color-primary-tonal);
+
+      &::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 6px;
+        width: 5px;
+        height: 28px;
+        border-radius: 0 6px 6px 0;
+        background-color: var(--color-primary);
+      }
+
+      .MuiTypography-root {
+        font-weight: 600;
+      }
     }
-  }
 
-  .Mui-selected .MuiTypography-root {
-    font-weight: bold;
-  }
-
-  .MuiListItemIcon-root {
-    color: currentColor;
+    .MuiCollapse-vertical .MuiList-root {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 3px 0 0 var(--spacing-md);
+    }
   }
 
   .logo {
     flex-grow: 1;
+    flex-shrink: 0;
     display: flex;
+    justify-content: center;
     align-items: flex-end;
-    padding: var(--spacing-md);
+    padding: var(--spacing-md) 0;
     color: #bebebe;
 
     svg {
-      height: 12px;
+      width: 56px;
+      height: auto;
     }
   }
 
   &.collapsed {
-    width: 90px;
+    width: 72px;
 
-    .menu-header {
-      img {
-        height: 0px;
-      }
-
-      button {
-        margin-right: 9px;
-      }
-    }
-
-    .MuiCollapse-vertical {
-      .MuiButtonBase-root {
+    .link-container {
+      .MuiListItemButton-root {
         justify-content: center;
-      }
-      .MuiListItemIcon-root {
-        display: block;
-        opacity: 0.7;
-
-        min-width: auto;
-        margin-block: 4px;
-
-        line-height: 1;
-        svg {
-          font-size: 18px;
-        }
+        padding: 0;
       }
 
       .MuiListItemText-root {
-        opacity: 0;
-        display: none;
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
       }
-    }
 
-    .MuiListItemText-root {
-      width: 0;
-      overflow: hidden;
+      .MuiCollapse-vertical .MuiList-root {
+        padding-inline-start: 0;
+      }
     }
   }
 }

@@ -3,34 +3,13 @@ import { useState } from 'react';
 import { useStoreActions } from 'store';
 import { StyledMenu } from '../Settings/styles/Menu.styles';
 import _ from '../../../../services/translations/translate';
+import parseJwt from '../../parseJwt';
 import { useStoreState } from 'store';
 
 export interface AvatarProps {
   children?: React.ReactNode;
   className?: string;
 }
-
-const parseJwt = (token: string): { username: string } => {
-  if (!token) {
-    return {
-      username: 'unknown',
-    };
-  }
-
-  const base64Url = token.split('.')?.[1];
-  const base64 = base64Url?.replace(/-/g, '+')?.replace(/_/g, '/');
-  const jsonPayload = decodeURIComponent(
-    window
-      .atob(base64)
-      .split('')
-      .map(function (c) {
-        return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
-      })
-      .join('')
-  );
-
-  return JSON.parse(jsonPayload);
-};
 
 export default function Avatar(props: AvatarProps): JSX.Element {
   const { children, className } = props;

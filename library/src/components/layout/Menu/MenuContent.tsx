@@ -1,4 +1,3 @@
-import { useStoreState } from 'store';
 import { Fragment } from 'react';
 import {
   EntityItem,
@@ -7,16 +6,12 @@ import {
   isActionItem,
   isEntityItem,
 } from '../../../router/routeMapParser';
-import {
-  StyledDivider,
-  StyledHomeIcon,
-  StyledMenuList,
-} from './MenuContent.styles';
+import { StyledDivider, StyledHomeIcon } from './MenuContent.styles';
 import MenuBlock from './MenuBlock';
-import MenuHeader from './MenuHeader';
 import MenuListItem from './MenuListItem';
-import { Box, useMediaQuery, useTheme } from '@mui/material';
+import { Box, List } from '@mui/material';
 import Logo from './Logo';
+import useMenuLayout from './useMenuLayout';
 
 export interface MenuContentProps {
   routeMap: RouteMap;
@@ -27,19 +22,18 @@ export default function MenuContent(
 ): JSX.Element | null {
   const { routeMap } = props;
 
-  let menuVariant = useStoreState((state) => state.menu.variant);
-
-  const desktop = useMediaQuery(useTheme().breakpoints.up('md'));
-
-  if (!desktop) {
-    menuVariant = 'expanded';
-  }
+  const { variant } = useMenuLayout();
+  const collapsed = variant === 'collapsed';
 
   return (
-    <StyledMenuList className={`sidemenu ${menuVariant}`}>
-      <MenuHeader />
+    <List className={`sidemenu ${variant}`}>
       <Box className='link-container'>
-        <MenuListItem path='/' icon={<StyledHomeIcon />} text={'Dashboard'} />
+        <MenuListItem
+          path='/'
+          icon={<StyledHomeIcon />}
+          text={'Dashboard'}
+          collapsed={collapsed}
+        />
         {routeMap.map((routeMapBlock, key: number) => {
           if (isActionItem(routeMapBlock as RouteMapItem)) {
             return null;
@@ -57,6 +51,7 @@ export default function MenuContent(
                   path={entity.localPath || entity.path}
                   icon={<entity.icon />}
                   text={entity.title}
+                  collapsed={collapsed}
                 />
               </Fragment>
             );
@@ -66,7 +61,11 @@ export default function MenuContent(
             <Fragment key={key}>
               <StyledDivider />
               <div>
-                <MenuBlock idx={key} routeMapBlock={routeMapBlock} />
+                <MenuBlock
+                  idx={key}
+                  routeMapBlock={routeMapBlock}
+                  collapsed={collapsed}
+                />
               </div>
             </Fragment>
           );
@@ -75,6 +74,6 @@ export default function MenuContent(
       <Box className='logo'>
         <Logo />
       </Box>
-    </StyledMenuList>
+    </List>
   );
 }

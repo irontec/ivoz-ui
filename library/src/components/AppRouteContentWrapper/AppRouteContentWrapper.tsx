@@ -4,6 +4,7 @@ import { useStoreActions, useStoreState } from 'store';
 import { RouteMap } from '../../router/routeMapParser';
 import { Header, Menu } from '../layout';
 import Loading from '../layout/Loading/Loading';
+import TopBar from '../layout/TopBar';
 import { StyledCloseIcon } from '../shared/Message.styles';
 
 export interface AppRouteContentProps {
@@ -26,30 +27,33 @@ export default function AppRouteContentWrapper(
     <div className={className}>
       <Loading />
       <Box className='app-wrapper'>
-        <Menu routeMap={routeMap} />
-        <Box component='main'>
-          <Box component='header' className='breadcrumb'>
-            {loggedIn && <Header routeMap={routeMap} />}
+        <TopBar loggedIn={loggedIn} />
+        <Box className='app-body'>
+          <Menu routeMap={routeMap} />
+          <Box component='main'>
+            <Box component='header' className='breadcrumb'>
+              {loggedIn && <Header routeMap={routeMap} />}
+            </Box>
+            {flassMsg && (
+              <MuiAlert
+                severity={flassMsgType}
+                action={
+                  <IconButton
+                    aria-label='close'
+                    color='inherit'
+                    onClick={() => {
+                      clearFlassMsg();
+                    }}
+                  >
+                    <StyledCloseIcon />
+                  </IconButton>
+                }
+              >
+                {flassMsg}
+              </MuiAlert>
+            )}
+            <Box component='section'>{children}</Box>
           </Box>
-          {flassMsg && (
-            <MuiAlert
-              severity={flassMsgType}
-              action={
-                <IconButton
-                  aria-label='close'
-                  color='inherit'
-                  onClick={() => {
-                    clearFlassMsg();
-                  }}
-                >
-                  <StyledCloseIcon />
-                </IconButton>
-              }
-            >
-              {flassMsg}
-            </MuiAlert>
-          )}
-          <Box component='section'>{children}</Box>
         </Box>
       </Box>
     </div>

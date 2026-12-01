@@ -6,7 +6,7 @@ export const StyledHeader = styled(Header)(() => {
     display: 'flex',
     justifyContent: 'space-between',
     alignItems: 'center',
-    '& .end, & .start': {
+    '& .start': {
       display: 'flex',
       gap: 'var(--spacing-md)',
       alignItems: 'center',

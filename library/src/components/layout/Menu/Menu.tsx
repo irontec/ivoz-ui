@@ -1,15 +1,11 @@
-import { Drawer, useMediaQuery, useTheme } from '@mui/material';
+import { Drawer } from '@mui/material';
 import MenuContent, { MenuContentProps } from './MenuContent';
-import { useStoreState, useStoreActions } from 'store';
+import useMenuLayout from './useMenuLayout';
 
 export default function Menu(props: MenuContentProps): JSX.Element | null {
-  const desktop = useMediaQuery(useTheme().breakpoints.up('md'));
-  const hidden = useStoreState((state) => state.menu.hidden);
-  const toggleVisibility = useStoreActions(
-    (actions) => actions.menu.toggleVisibility
-  );
+  const { mobile, hidden, toggleVisibility } = useMenuLayout();
 
-  if (desktop) {
+  if (!mobile) {
     return <MenuContent {...props} />;
   }
 

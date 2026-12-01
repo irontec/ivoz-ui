@@ -59,5 +59,6 @@
   "entities": "entitateak",
   "invalid pattern": "Eredu baliogabea",
   "required value": "Balio beharrezkoa",
-  "Version": "Bertsioa"
+  "Version": "Bertsioa",
+  "No results found": "Ez da emaitzarik aurkitu"
 }

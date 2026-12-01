@@ -1,6 +1,6 @@
 /* eslint-disable no-script-url */
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import ErrorBoundary from '../../components/ErrorBoundary';
 import EntityInterface, {
@@ -14,10 +14,17 @@ import { RouteMap } from '../../router/routeMapParser';
 import { isPropertyFk } from '../../services';
 import EntityService from '../../services/entity/EntityService';
 import { useStoreActions, useStoreState } from '../../store';
+import { ROUTE_PAGE_KEY } from '../../store/route';
 import ErrorMessage from '../shared/ErrorMessage';
 import useFirstColumn from './Content/hook/useFirstColumn';
 import { CriteriaFilterValues } from './Filter/ContentFilterDialog';
-import { criteriaToArray, queryStringToCriteria } from './List.helpers';
+import {
+  criteriaToQuerystring,
+  encodeCriteria,
+  getTotalItems,
+  hasFilters,
+  queryStringToCriteria,
+} from './List.helpers';
 import useQueryStringParams from './useQueryStringParams';
 
 export type ListProps = EntityInterface & {
@@ -75,6 +82,7 @@ const List = function (props: ListProps) {
   const queryStringCriteria: CriteriaFilterValues = useStoreState(
     (state) => state.route.queryStringCriteria
   );
+  const currentPage = useStoreState((state) => state.route.page);
   const setQueryStringCriteria = useStoreActions((actions) => {
     return actions.route.setQueryStringCriteria;
   });
@@ -133,16 +141,7 @@ const List = function (props: ListProps) {
     }
 
     setPrevReqQuerystring(reqQuerystring);
-    const criteria = queryStringToCriteria();
-
-    const sanitizeData = criteria.map((row) => {
-      return {
-        ...row,
-        value: encodeURIComponent(row.value),
-      };
-    });
-
-    setQueryStringCriteria(sanitizeData);
+    setQueryStringCriteria(encodeCriteria(queryStringToCriteria()));
     setCriteriaIsReady(true);
   }, [
     reqQuerystring,
@@ -157,7 +156,7 @@ const List = function (props: ListProps) {
     if (reqQuerystring !== prevReqQuerystring) {
       return;
     }
-    const newReqQuerystring = criteriaToArray(queryStringCriteria).join('&');
+    const newReqQuerystring = criteriaToQuerystring(queryStringCriteria);
 
     if (reqQuerystring === newReqQuerystring) {
       return;
@@ -187,6 +186,18 @@ const List = function (props: ListProps) {
     queryStringCriteria,
     history,
   ]);
+
+  // Latest values for the fetch callback, without re-triggering the fetch
+  const latestRef = useRef({
+    queryStringCriteria,
+    currentPage,
+    setQueryStringCriteria,
+  });
+  latestRef.current = {
+    queryStringCriteria,
+    currentPage,
+    setQueryStringCriteria,
+  };
 
   useEffect(() => {
     if (!mounted) {
@@ -251,16 +262,38 @@ const List = function (props: ListProps) {
       reqPath += `${glue}${orderBy}`;
     }
 
+    let stale = false;
+
     apiGet({
       path: reqPath,
       cancelToken,
       successCallback: async (data: any, headers: any) => {
-        if (!mounted) {
+        if (stale || !mounted) {
           return;
         }
 
         if (headers) {
           setHeaders(headers);
+        }
+
+        const totalItems = getTotalItems(headers);
+        const latest = latestRef.current;
+        const criteriaMatchUrl =
+          criteriaToQuerystring(latest.queryStringCriteria) ===
+          criteriaToQuerystring(encodeCriteria(queryStringToCriteria()));
+        if (
+          criteriaMatchUrl &&
+          !data.length &&
+          totalItems > 0 &&
+          latest.currentPage > 1
+        ) {
+          latest.setQueryStringCriteria(
+            latest.queryStringCriteria.filter(
+              (criteria) => criteria.name !== ROUTE_PAGE_KEY
+            )
+          );
+
+          return;
         }
 
         setRows(data);
@@ -272,7 +305,7 @@ const List = function (props: ListProps) {
             entityService,
             cancelToken,
           }).then((data: any) => {
-            if (!mounted) {
+            if (stale || !mounted) {
               return;
             }
 
@@ -288,6 +321,10 @@ const List = function (props: ListProps) {
         setHasBeenDataRequested(true);
       },
     });
+
+    return () => {
+      stale = true;
+    };
   }, [
     foreignKeyResolver,
     entityService,
@@ -303,6 +340,7 @@ const List = function (props: ListProps) {
   ]);
 
   const rows = useStoreState((state) => state.list.rows);
+  const headers = useStoreState((state) => state.list.headers);
 
   if (prevPath !== path) {
     return null;
@@ -312,8 +350,8 @@ const List = function (props: ListProps) {
     return null;
   }
 
-  const empty =
-    (!rows || rows.length === 0) && queryStringCriteria.length === 0;
+  const hasItems = getTotalItems(headers) > 0;
+  const empty = !rows?.length && !hasItems && !hasFilters(queryStringCriteria);
 
   return (
     <div className={className}>

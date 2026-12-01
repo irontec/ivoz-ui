@@ -3,14 +3,22 @@ import useMediaQuery from '@mui/material/useMediaQuery';
 import { Box } from '@mui/system';
 import { CancelToken } from 'axios';
 import { Location } from 'history';
-import { ForwardedRef, createRef, forwardRef, useEffect } from 'react';
+import {
+  ForwardedRef,
+  MouseEvent,
+  createRef,
+  forwardRef,
+  useEffect,
+} from 'react';
 import { PathMatch } from 'react-router-dom';
 import { useStoreActions, useStoreState } from 'store';
+import { ROUTE_PAGE_KEY } from '../../../store/route';
 import { EntityItem, RouteMapItem } from '../../../router/routeMapParser';
 import EntityService, {
   EntityValues,
 } from '../../../services/entity/EntityService';
 import _ from '../../../services/translations/translate';
+import { hasFilters, isFilter } from '../List.helpers';
 import Pagination from '../Pagination';
 import ContentCard from './Card/ContentCard';
 import ListContentHeader from './ListContentHeader';
@@ -62,6 +70,23 @@ const ListContent = (
     setSelectedValues(rowIds);
   };
 
+  const noResults = !rows.length;
+
+  const queryStringCriteria = useStoreState(
+    (state) => state.route.queryStringCriteria
+  );
+  const setQueryStringCriteria = useStoreActions(
+    (actions) => actions.route.setQueryStringCriteria
+  );
+  const clearFilters = (event: MouseEvent<HTMLAnchorElement>) => {
+    event.preventDefault();
+    setQueryStringCriteria(
+      queryStringCriteria.filter(
+        (criteria) => !isFilter(criteria) && criteria.name !== ROUTE_PAGE_KEY
+      )
+    );
+  };
+
   const parentRow = useStoreState((state) => state.list.parentRow);
   const setParentRow = useStoreActions((state) => state.list.setParentRow);
   const apiGet = useStoreActions((actions) => {
@@ -96,6 +121,19 @@ const ListContent = (
   if (empty) {
     return <StyledEmpty entityService={entityService} className={className} />;
   }
+
+  const footer = (
+    <Box component={'footer'}>
+      {mobile && (
+        <a onClick={selectAllHandler} className='link'>
+          {_('Select all')}
+        </a>
+      )}
+      <Box className='pagination'>
+        <Pagination listRef={listRef} />
+      </Box>
+    </Box>
+  );
 
   return (
     <>
@@ -156,18 +194,20 @@ const ListContent = (
               />
             </Box>
           )}
+          {noResults && (
+            <Box className='no-results'>
+              <p>{_('No results found')}</p>
+              {hasFilters(queryStringCriteria) && (
+                <a href='#' onClick={clearFilters} className='link'>
+                  {_('Clear all filters')}
+                </a>
+              )}
+            </Box>
+          )}
+          {!mobile && !noResults && footer}
         </Box>
       </Box>
-      <Box component={'footer'}>
-        {mobile && (
-          <a onClick={selectAllHandler} className='link'>
-            {_('Select all')}
-          </a>
-        )}
-        <Box className='pagination'>
-          <Pagination listRef={listRef} />
-        </Box>
-      </Box>
+      {mobile && !noResults && footer}
     </>
   );
 };

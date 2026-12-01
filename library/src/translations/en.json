@@ -43,6 +43,7 @@
   "Sign In": "Sign In",
   "Starts with": "Starts with",
   "This change will affect": "This change will affect",
+  "Toggle side menu": "Toggle side menu",
   "True": "True",
   "Type to load more options": "Type to load more options",
   "Type to search": "Type to search",
@@ -58,7 +59,5 @@
   "entities": "entities",
   "invalid pattern": "invalid pattern",
   "required value": "required value",
-  "settings": "Settings",
-  "Version": "Version",
-  "{{username}} account settings": "{{username}} account settings"
+  "Version": "Version"
 }

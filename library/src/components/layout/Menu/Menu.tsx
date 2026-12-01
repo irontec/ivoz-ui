@@ -1,27 +1,44 @@
-import { Drawer, useMediaQuery, useTheme } from '@mui/material';
+import { Box, Drawer } from '@mui/material';
+import { useEffect } from 'react';
+import { useStoreActions } from 'store';
+import { AccountSlots } from '../TopBar/AccountSlots';
+import AccountFooter from '../TopBar/AccountFooter';
+import AccountHeader from '../TopBar/AccountHeader';
 import MenuContent, { MenuContentProps } from './MenuContent';
-import { useStoreState, useStoreActions } from 'store';
+import useMenuLayout from './useMenuLayout';
 
-export default function Menu(props: MenuContentProps): JSX.Element | null {
-  const desktop = useMediaQuery(useTheme().breakpoints.up('md'));
-  const hidden = useStoreState((state) => state.menu.hidden);
-  const toggleVisibility = useStoreActions(
-    (actions) => actions.menu.toggleVisibility
-  );
+export type MenuProps = MenuContentProps &
+  AccountSlots & {
+    loggedIn?: boolean;
+  };
 
-  if (desktop) {
-    return <MenuContent {...props} />;
+export default function Menu(props: MenuProps): JSX.Element | null {
+  const { loggedIn, accountBadge, accountMenuItems, ...contentProps } = props;
+  const { mobile, hidden, toggle } = useMenuLayout();
+  const hide = useStoreActions((actions) => actions.menu.hide);
+
+  useEffect(() => {
+    if (!mobile && !hidden) {
+      hide();
+    }
+  }, [mobile, hidden, hide]);
+
+  if (!mobile) {
+    return <MenuContent {...contentProps} />;
   }
 
   return (
-    <Drawer
-      anchor='left'
-      open={!hidden}
-      onClose={() => {
-        toggleVisibility();
-      }}
-    >
-      <MenuContent {...props} />
+    <Drawer anchor='left' open={!hidden} onClose={toggle}>
+      <Box className='drawer-body'>
+        {loggedIn && (
+          <AccountHeader
+            accountBadge={accountBadge}
+            accountMenuItems={accountMenuItems}
+          />
+        )}
+        <MenuContent {...contentProps} />
+        {loggedIn && <AccountFooter />}
+      </Box>
     </Drawer>
   );
 }

@@ -105,13 +105,22 @@ jobs:
           mv library/dist/*.tgz $artifactFileName
           git add $artifactFileName
 
-          # Rotate tgz files to keep only the last 50:
+          # Rotate tgz files to keep only the 50 most recently added.
+          # Age comes from the branch history (when each file was added), not
+          # from the file name, and the artifact of this run is never removed.
+          max_artifacts=50
           tgz_files=(irontec-ivoz-ui-*.tgz)
-          num_tgz_files=${#tgz_files[@]}
-          if [ "$num_tgz_files" -gt 50 ]; then
-            tgz_to_delete=$(ls irontec-ivoz-ui-*.tgz | sort | head -n 1)
-            echo "Removing oldest tgz file: $tgz_to_delete"
-            git rm "$tgz_to_delete"
+          excess=$(( ${#tgz_files[@]} - max_artifacts ))
+          if [ "$excess" -gt 0 ]; then
+            git log --reverse --diff-filter=A --name-only --format= -- 'irontec-ivoz-ui-*.tgz' \
+              | awk '!seen[$0]++' \
+              | grep -vxF "$artifactFileName" \
+              | while read -r tgz_file; do [ -f "$tgz_file" ] && echo "$tgz_file"; done \
+              | head -n "$excess" \
+              | while read -r tgz_to_delete; do
+                  echo "Removing oldest tgz file: $tgz_to_delete"
+                  git rm -q "$tgz_to_delete"
+                done
           fi
 
           # Commit new artifact files

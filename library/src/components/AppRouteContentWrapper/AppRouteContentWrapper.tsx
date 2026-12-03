@@ -5,9 +5,10 @@ import { RouteMap } from '../../router/routeMapParser';
 import { Header, Menu } from '../layout';
 import Loading from '../layout/Loading/Loading';
 import TopBar from '../layout/TopBar';
+import { AccountSlots } from '../layout/TopBar/AccountSlots';
 import { StyledCloseIcon } from '../shared/Message.styles';
 
-export interface AppRouteContentProps {
+export interface AppRouteContentProps extends AccountSlots {
   routeMap: RouteMap;
   loggedIn: boolean;
   children: JSX.Element;
@@ -17,7 +18,14 @@ export interface AppRouteContentProps {
 export default function AppRouteContentWrapper(
   props: AppRouteContentProps
 ): JSX.Element {
-  const { loggedIn, routeMap, children, className } = props;
+  const {
+    loggedIn,
+    routeMap,
+    children,
+    className,
+    accountBadge,
+    accountMenuItems,
+  } = props;
 
   const clearFlassMsg = useStoreActions((actions) => actions.flashMsg.clear);
   const flassMsg = useStoreState((state) => state.flashMsg.msg);
@@ -27,9 +35,18 @@ export default function AppRouteContentWrapper(
     <div className={className}>
       <Loading />
       <Box className='app-wrapper'>
-        <TopBar loggedIn={loggedIn} />
+        <TopBar
+          loggedIn={loggedIn}
+          accountBadge={accountBadge}
+          accountMenuItems={accountMenuItems}
+        />
         <Box className='app-body'>
-          <Menu routeMap={routeMap} />
+          <Menu
+            routeMap={routeMap}
+            loggedIn={loggedIn}
+            accountBadge={accountBadge}
+            accountMenuItems={accountMenuItems}
+          />
           <Box component='main'>
             <Box component='header' className='breadcrumb'>
               {loggedIn && <Header routeMap={routeMap} />}

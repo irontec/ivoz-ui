@@ -1,6 +1,6 @@
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 import LogoutIcon from '@mui/icons-material/Logout';
-import PersonIcon from '@mui/icons-material/Person';
 import {
   ButtonBase,
   ListItemIcon,
@@ -8,33 +8,38 @@ import {
   MenuItem,
 } from '@mui/material';
 import { useState } from 'react';
-import { useStoreActions } from 'store';
 import { StyledTopBarMenu } from './TopBarMenu.styles';
 import _ from '../../../services/translations/translate';
-import { useStoreState } from 'store';
-import parseJwt from '../parseJwt';
+import AccountAvatar from './AccountAvatar';
+import { AccountSlots } from './AccountSlots';
+import useAccountActions from './useAccountActions';
+import useUsername from './useUsername';
 
 interface UserMenuProps {
-  children?: React.ReactNode;
+  accountBadge?: AccountSlots['accountBadge'];
+  extraItems?: React.ReactNode;
 }
 
-const AccountHeader = ({ children }: { children: React.ReactNode }) => (
+const KEEP_OPEN = 'keep-open';
+
+const UserMenuTitle = ({ children }: { children: React.ReactNode }) => (
   <li className='account-header' role='presentation'>
     {children}
   </li>
 );
-AccountHeader.muiSkipListHighlight = true;
+UserMenuTitle.muiSkipListHighlight = true;
+
+const AccountExtras = ({ children }: { children: React.ReactNode }) => (
+  <li className={KEEP_OPEN} role='presentation'>
+    <ul className='account-extras'>{children}</ul>
+  </li>
+);
+AccountExtras.muiSkipListHighlight = true;
 
 export default function UserMenu(props: UserMenuProps): JSX.Element {
-  const { children } = props;
-  const resetAuth = useStoreActions((actions) => actions.auth.resetAll);
-  const token = useStoreState((state) => state.auth.token as string);
-  const tokenPayload = parseJwt(token);
-  const username = tokenPayload.username;
-
-  const handleLogout = () => {
-    resetAuth();
-  };
+  const { accountBadge, extraItems } = props;
+  const username = useUsername();
+  const { openAbout, logout, aboutDialog } = useAccountActions();
 
   const [anchorElUser, setAnchorElUser] = useState<null | HTMLElement>(null);
   const open = Boolean(anchorElUser);
@@ -56,9 +61,7 @@ export default function UserMenu(props: UserMenuProps): JSX.Element {
         aria-expanded={open}
         onClick={handleOpenUserMenu}
       >
-        <span className='account-avatar'>
-          <PersonIcon />
-        </span>
+        <AccountAvatar username={username} accountBadge={accountBadge} />
         <span className='account-name'>{username}</span>
         <ExpandMoreIcon className='account-chevron' />
       </ButtonBase>
@@ -74,18 +77,28 @@ export default function UserMenu(props: UserMenuProps): JSX.Element {
         }}
         open={open}
         onClose={handleCloseUserMenu}
-        onClick={handleCloseUserMenu}
+        onClick={(event) => {
+          if (!(event.target as HTMLElement).closest(`.${KEEP_OPEN}`)) {
+            handleCloseUserMenu();
+          }
+        }}
       >
-        <AccountHeader>{username}</AccountHeader>
-        {children || (
-          <MenuItem key='logout' onClick={handleLogout}>
-            <ListItemIcon>
-              <LogoutIcon />
-            </ListItemIcon>
-            <ListItemText>{_('Logout')}</ListItemText>
-          </MenuItem>
-        )}
+        <UserMenuTitle>{username}</UserMenuTitle>
+        {extraItems && <AccountExtras>{extraItems}</AccountExtras>}
+        <MenuItem onClick={openAbout}>
+          <ListItemIcon>
+            <InfoOutlinedIcon />
+          </ListItemIcon>
+          <ListItemText>{_('About')}</ListItemText>
+        </MenuItem>
+        <MenuItem onClick={logout}>
+          <ListItemIcon>
+            <LogoutIcon />
+          </ListItemIcon>
+          <ListItemText>{_('Logout')}</ListItemText>
+        </MenuItem>
       </StyledTopBarMenu>
+      {aboutDialog}
     </div>
   );
 }

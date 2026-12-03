@@ -1,44 +1,34 @@
 import TranslateIcon from '@mui/icons-material/Translate';
-import { Divider, IconButton, MenuItem, Tooltip } from '@mui/material';
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+import {
+  ButtonBase,
+  Divider,
+  IconButton,
+  MenuItem,
+  Tooltip,
+} from '@mui/material';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
-import { useStoreState } from '../../../store';
-import _ from '../../../services/translations/translate';
 import { StyledTopBarMenu } from './TopBarMenu.styles';
+import useLanguages from './useLanguages';
 
-export default function LanguageSelector(): JSX.Element | null {
+interface LanguageSelectorProps {
+  compact?: boolean;
+}
+
+export default function LanguageSelector(
+  props: LanguageSelectorProps
+): JSX.Element | null {
+  const { compact } = props;
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
 
-  const navigate = useNavigate();
-  const { t, i18n } = useTranslation();
-  const languages = useStoreState((state) => state.i18n.languages);
+  const { t } = useTranslation();
+  const { languages, current, change } = useLanguages();
 
   if (!languages.length) {
     return null;
   }
-
-  const normalize = (locale = '') => locale.replace('_', '-').toLowerCase();
-  const baseLanguage = (locale = '') => normalize(locale).split('-')[0];
-
-  const current =
-    languages.find(
-      ({ locale }) => normalize(locale) === normalize(i18n.language)
-    ) ||
-    languages.find(
-      ({ locale }) => baseLanguage(locale) === baseLanguage(i18n.language)
-    );
-
-  const code = (locale: string) => {
-    const regions = languages.filter(
-      (lang) => baseLanguage(lang.locale) === baseLanguage(locale)
-    );
-
-    return (
-      regions.length > 1 ? normalize(locale) : baseLanguage(locale)
-    ).toUpperCase();
-  };
 
   const handleClose = () => {
     setAnchorEl(null);
@@ -46,32 +36,47 @@ export default function LanguageSelector(): JSX.Element | null {
 
   const handleChange = (locale: string) => {
     handleClose();
-    i18n.changeLanguage(locale);
-    navigate(0);
+    change(locale);
   };
 
   return (
     <>
-      <Tooltip title={_('Language')}>
-        <IconButton
-          className='language-toggle'
+      {compact ? (
+        <ButtonBase
+          className='language-toggle-compact'
           aria-label={t('Language')}
           aria-haspopup='menu'
           aria-expanded={open}
           onClick={(event) => setAnchorEl(event.currentTarget)}
         >
           <TranslateIcon />
-        </IconButton>
-      </Tooltip>
+          <span className='language-name'>
+            {current?.name || t('Language')}
+          </span>
+          <ExpandMoreIcon className='language-chevron' />
+        </ButtonBase>
+      ) : (
+        <Tooltip title={t('Language')}>
+          <IconButton
+            className='language-toggle'
+            aria-label={t('Language')}
+            aria-haspopup='menu'
+            aria-expanded={open}
+            onClick={(event) => setAnchorEl(event.currentTarget)}
+          >
+            <TranslateIcon />
+          </IconButton>
+        </Tooltip>
+      )}
       <StyledTopBarMenu
         anchorEl={anchorEl}
         anchorOrigin={{
           vertical: 'bottom',
-          horizontal: 'right',
+          horizontal: compact ? 'left' : 'right',
         }}
         transformOrigin={{
           vertical: 'top',
-          horizontal: 'right',
+          horizontal: compact ? 'left' : 'right',
         }}
         open={open}
         onClose={handleClose}
@@ -83,12 +88,13 @@ export default function LanguageSelector(): JSX.Element | null {
             selected={locale === current?.locale}
             onClick={() => handleChange(locale)}
           >
-            <span>{name}</span>
-            <span className='language-code'>({code(locale)})</span>
+            {name}
           </MenuItem>
         ))}
       </StyledTopBarMenu>
-      <Divider className='language-divider' orientation='vertical' />
+      {!compact && (
+        <Divider className='language-divider' orientation='vertical' />
+      )}
     </>
   );
 }

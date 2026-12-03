@@ -82,9 +82,10 @@
       background-color: var(--color-title);
       color: var(--color-background-elevated);
 
-      svg {
-        font-size: 16px;
-      }
+      font-size: 0.7rem;
+      font-weight: bold;
+      line-height: 1;
+      letter-spacing: 0.02em;
     }
 
     .account-name {

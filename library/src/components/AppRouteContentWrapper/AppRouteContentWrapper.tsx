@@ -1,4 +1,5 @@
 import { Box, IconButton } from '@mui/material';
+import { ReactNode } from 'react';
 import MuiAlert from '@mui/material/Alert';
 import { useStoreActions, useStoreState } from 'store';
 import { RouteMap } from '../../router/routeMapParser';
@@ -13,6 +14,7 @@ export interface AppRouteContentProps extends AccountSlots {
   loggedIn: boolean;
   children: JSX.Element;
   className?: string;
+  subtitle?: ReactNode;
 }
 
 export default function AppRouteContentWrapper(
@@ -25,6 +27,7 @@ export default function AppRouteContentWrapper(
     className,
     accountBadge,
     accountMenuItems,
+    subtitle,
   } = props;
 
   const clearFlassMsg = useStoreActions((actions) => actions.flashMsg.clear);
@@ -39,6 +42,7 @@ export default function AppRouteContentWrapper(
           loggedIn={loggedIn}
           accountBadge={accountBadge}
           accountMenuItems={accountMenuItems}
+          subtitle={subtitle}
         />
         <Box className='app-body'>
           <Menu

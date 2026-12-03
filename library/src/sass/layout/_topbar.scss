@@ -18,11 +18,13 @@
   }
 
   .start {
+    flex: 1;
     gap: var(--spacing-lg);
     min-width: 0;
   }
 
   .end {
+    flex-shrink: 0;
     gap: var(--spacing-md);
   }
 
@@ -48,11 +50,61 @@
     }
   }
 
+  .brand-block {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+
+    &.stacked {
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 2px;
+
+      .subtitle-divider {
+        display: none;
+      }
+
+      .subtitle {
+        font-size: 0.6875rem;
+      }
+    }
+  }
+
   .brand {
     display: block;
     height: 36px;
     max-width: 180px;
     object-fit: contain;
+  }
+
+  .subtitle-divider {
+    height: 16px;
+    align-self: center;
+    border-color: currentColor;
+    color: var(--color-text);
+    opacity: 0.25;
+  }
+
+  .subtitle {
+    flex-shrink: 0;
+    white-space: nowrap;
+    text-transform: uppercase;
+    font-family: var(
+      --font-mono,
+      ui-monospace,
+      SFMono-Regular,
+      Menlo,
+      Consolas,
+      monospace
+    );
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.18em;
+    color: color-mix(in srgb, var(--color-title) 35%, var(--color-text));
   }
 
   .account {
@@ -73,21 +125,6 @@
       }
     }
 
-    .account-avatar {
-      display: grid;
-      place-items: center;
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background-color: var(--color-title);
-      color: var(--color-background-elevated);
-
-      font-size: 0.7rem;
-      font-weight: bold;
-      line-height: 1;
-      letter-spacing: 0.02em;
-    }
-
     .account-name {
       max-width: 160px;
       overflow: hidden;
@@ -95,10 +132,6 @@
       white-space: nowrap;
       font-size: 0.875rem;
       font-weight: 600;
-
-      @media (max-width: 599px) {
-        display: none;
-      }
     }
 
     .account-chevron {
@@ -106,4 +139,18 @@
       transition: transform 0.2s ease;
     }
   }
+}
+
+.account-avatar {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: var(--color-title);
+  color: var(--color-background-elevated);
+  font-size: 0.7rem;
+  font-weight: bold;
+  line-height: 1;
+  letter-spacing: 0.02em;
 }

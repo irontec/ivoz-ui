@@ -179,20 +179,6 @@
       background-color: var(--color-button);
     }
 
-    .account-avatar {
-      display: grid;
-      place-items: center;
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background-color: var(--color-title);
-      color: var(--color-background-elevated);
-      font-size: 0.7rem;
-      font-weight: bold;
-      line-height: 1;
-      letter-spacing: 0.02em;
-    }
-
     .account-name {
       flex: 1;
       min-width: 0;

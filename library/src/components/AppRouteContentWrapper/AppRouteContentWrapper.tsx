@@ -1,22 +1,34 @@
 import { Box, IconButton } from '@mui/material';
+import { ReactNode } from 'react';
 import MuiAlert from '@mui/material/Alert';
 import { useStoreActions, useStoreState } from 'store';
 import { RouteMap } from '../../router/routeMapParser';
 import { Header, Menu } from '../layout';
 import Loading from '../layout/Loading/Loading';
+import TopBar from '../layout/TopBar';
+import { AccountSlots } from '../layout/TopBar/AccountSlots';
 import { StyledCloseIcon } from '../shared/Message.styles';
 
-export interface AppRouteContentProps {
+export interface AppRouteContentProps extends AccountSlots {
   routeMap: RouteMap;
   loggedIn: boolean;
   children: JSX.Element;
   className?: string;
+  subtitle?: ReactNode;
 }
 
 export default function AppRouteContentWrapper(
   props: AppRouteContentProps
 ): JSX.Element {
-  const { loggedIn, routeMap, children, className } = props;
+  const {
+    loggedIn,
+    routeMap,
+    children,
+    className,
+    accountBadge,
+    accountMenuItems,
+    subtitle,
+  } = props;
 
   const clearFlassMsg = useStoreActions((actions) => actions.flashMsg.clear);
   const flassMsg = useStoreState((state) => state.flashMsg.msg);
@@ -26,30 +38,43 @@ export default function AppRouteContentWrapper(
     <div className={className}>
       <Loading />
       <Box className='app-wrapper'>
-        <Menu routeMap={routeMap} />
-        <Box component='main'>
-          <Box component='header' className='breadcrumb'>
-            {loggedIn && <Header routeMap={routeMap} />}
+        <TopBar
+          loggedIn={loggedIn}
+          accountBadge={accountBadge}
+          accountMenuItems={accountMenuItems}
+          subtitle={subtitle}
+        />
+        <Box className='app-body'>
+          <Menu
+            routeMap={routeMap}
+            loggedIn={loggedIn}
+            accountBadge={accountBadge}
+            accountMenuItems={accountMenuItems}
+          />
+          <Box component='main'>
+            <Box component='header' className='breadcrumb'>
+              {loggedIn && <Header routeMap={routeMap} />}
+            </Box>
+            {flassMsg && (
+              <MuiAlert
+                severity={flassMsgType}
+                action={
+                  <IconButton
+                    aria-label='close'
+                    color='inherit'
+                    onClick={() => {
+                      clearFlassMsg();
+                    }}
+                  >
+                    <StyledCloseIcon />
+                  </IconButton>
+                }
+              >
+                {flassMsg}
+              </MuiAlert>
+            )}
+            <Box component='section'>{children}</Box>
           </Box>
-          {flassMsg && (
-            <MuiAlert
-              severity={flassMsgType}
-              action={
-                <IconButton
-                  aria-label='close'
-                  color='inherit'
-                  onClick={() => {
-                    clearFlassMsg();
-                  }}
-                >
-                  <StyledCloseIcon />
-                </IconButton>
-              }
-            >
-              {flassMsg}
-            </MuiAlert>
-          )}
-          <Box component='section'>{children}</Box>
         </Box>
       </Box>
     </div>

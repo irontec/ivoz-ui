@@ -1,6 +1,10 @@
 .card {
-  padding: var(--spacing-lg) var(--spacing-md);
+  padding: var(--spacing-lg);
   background-color: var(--color-background-elevated);
   box-shadow: var(--elevation-1);
   border-radius: var(--radius-lg);
+
+  @media (max-width: 599px) {
+    padding: var(--spacing-lg) var(--spacing-md);
+  }
 }

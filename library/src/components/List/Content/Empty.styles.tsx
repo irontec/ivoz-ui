@@ -6,9 +6,10 @@ export const StyledEmpty = styled(Empty)(() => {
     display: 'flex',
     flexDirection: 'column',
     alignItems: 'center',
-    height: '100%',
+    justifyContent: 'center',
+    flex: 1,
     gap: 'var(--spacing-lg)',
-    paddingTop: '80px',
+    paddingBottom: 'min(100px, 12vh)',
     '& h3': {
       fontSize: '24px',
       margin: 0,

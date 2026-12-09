@@ -10,7 +10,7 @@ export interface LanguagesState {
 }
 
 interface LanguagesActions {
-  setLanguages: Action<LanguagesState>;
+  setLanguages: Action<LanguagesState, Array<Language>>;
 }
 
 export type LanguagesStore = LanguagesState & LanguagesActions;
@@ -19,7 +19,7 @@ const languages: LanguagesStore = {
   languages: [],
 
   // actions
-  setLanguages: action<LanguagesState>((state, languages) => {
+  setLanguages: action<LanguagesState, Array<Language>>((state, languages) => {
     state.languages = [...languages];
   }),
 };

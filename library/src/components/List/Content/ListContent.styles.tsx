@@ -63,8 +63,24 @@ export const ListContentStyler = ({ theme }: { theme: Theme }) => {
       },
     },
 
+    '& .no-results': {
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center',
+      gap: 'var(--spacing-sm)',
+      padding: 'var(--spacing-xl) 0',
+      color: 'var(--color-text)',
+      '& p': {
+        margin: 0,
+      },
+    },
+
+    '& .card .list-content-header': {
+      marginBottom: 'var(--spacing-md)',
+    },
+
     '& .card': {
-      paddingBottom: 0,
+      padding: 'var(--spacing-md) var(--spacing-md) 0',
       [theme.breakpoints.down('md')]: {
         paddingBlock: 0,
       },
@@ -83,6 +99,7 @@ export const StyledActionButtonContainer = styled('div')(() => {
       '& button': {
         height: '40px',
         minWidth: '40px',
+        paddingInline: 'var(--spacing-sm)',
       },
     },
   };

@@ -5,6 +5,7 @@ import { PathMatch } from 'react-router-dom';
 import EntityService from '../../../services/entity/EntityService';
 import { useStoreActions, useStoreState } from '../../../store';
 import { StyledContentFilterSelector } from './ContentFilterSelector/ContentFilterSelector.styles';
+import { encodeCriteria } from '../List.helpers';
 import { FilterCriteria } from './FilterCriteria';
 import { SearchFilterType } from './icons/FilterIconFactory';
 
@@ -94,14 +95,7 @@ export function ContentFilterDialog(
   const commitCriteria = (data: CriteriaFilterValues) => {
     handleClose();
 
-    const sanitizeData = data.map((row) => {
-      return {
-        ...row,
-        value: encodeURIComponent(row.value),
-      };
-    });
-
-    setQueryStringCriteria(sanitizeData);
+    setQueryStringCriteria(encodeCriteria(data));
   };
 
   const removeFilter = (index: number) => {

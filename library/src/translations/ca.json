@@ -6,10 +6,11 @@
   "Apply": "Aplicar",
   "Between": "entre",
   "Cancel": "Cancelar",
-  "Clear all filters": "Limpiar todos los filtros",
+  "Clear all filters": "Esborrar tots els filtres",
   "Close": "Cerrar",
   "Contains": "contiene",
   "Delete": "Borrar",
+  "Documentation": "Documentació",
   "Does not Equal": "distinto",
   "Edit": "Editar",
   "Ends with": "termina en",
@@ -43,6 +44,7 @@
   "Sign In": "Entrar",
   "Starts with": "empieza por",
   "This change will affect": "Aquest canvi afectarà",
+  "Toggle side menu": "Mostra o amaga el menú lateral",
   "True": "Verdadero",
   "Type to load more options": "Escriu per carregar més opcions",
   "Type to search": "Escriu per cercar",
@@ -58,7 +60,6 @@
   "entities": "entitats",
   "invalid pattern": "Patrón invalido",
   "required value": "valor requerido",
-  "settings": "Configuracions",
   "Version": "Versió",
-  "{{username}} account settings": "Configuración de cuenta de {{username}}"
+  "No results found": "No s'han trobat resultats"
 }

@@ -48,6 +48,8 @@ interface requestParms {
 interface apiGetRequestParams extends requestParms {
   params: KeyValList;
   headers?: Record<string, string>;
+  background?: boolean;
+  ignoreForbidden?: boolean;
   successCallback: (
     data: Record<string, any> | Array<Record<string, any>> | Blob,
     headers: Record<string, any>
@@ -121,9 +123,6 @@ const api: ApiStore = {
       payload: apiGetRequestParams,
       { getStoreActions, getStoreState }
     ) => {
-      actions.sumRequest();
-      actions.setErrorMsg(null);
-      actions.setErrorCode(null);
       const {
         path,
         params,
@@ -131,14 +130,23 @@ const api: ApiStore = {
         cancelToken,
         silenceErrors,
         handleErrors,
+        background,
+        ignoreForbidden,
       } = payload;
+
+      if (!background) {
+        actions.sumRequest();
+        actions.setErrorMsg(null);
+        actions.setErrorCode(null);
+      }
 
       const request = async () => {
         const resp = await ApiClient.get(
           path,
           params,
           successCallback,
-          cancelToken
+          cancelToken,
+          ignoreForbidden
         );
 
         return resp;
@@ -179,7 +187,9 @@ const api: ApiStore = {
           actions.setErrorCode(error?.status);
         }
       } finally {
-        actions.restRequest();
+        if (!background) {
+          actions.restRequest();
+        }
       }
     }
   ),

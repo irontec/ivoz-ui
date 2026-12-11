@@ -10,6 +10,7 @@
   "Close": "Cerrar",
   "Contains": "contiene",
   "Delete": "Borrar",
+  "Documentation": "Documentación",
   "Does not Equal": "distinto",
   "Edit": "Editar",
   "Ends with": "termina en",
@@ -43,6 +44,7 @@
   "Sign In": "Entrar",
   "Starts with": "empieza por",
   "This change will affect": "Este cambio afectará",
+  "Toggle side menu": "Mostrar u ocultar el menú lateral",
   "True": "Verdadero",
   "Type to load more options": "Escribe para cargar más opciones",
   "Type to search": "Escribe para buscar",
@@ -58,7 +60,6 @@
   "entities": "entidades",
   "invalid pattern": "Patrón invalido",
   "required value": "valor requerido",
-  "settings": "Configuración",
   "Version": "Versión",
-  "{{username}} account settings": "Configuración de cuenta de {{username}}"
+  "No results found": "No se han encontrado resultados"
 }

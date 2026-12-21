@@ -1,26 +1,18 @@
 import { Fade } from '@mui/material';
 import { useStoreState } from 'store';
-import { StyledLinearProgress } from './Loading.styles';
+import { SHOW_DELAY_MS, StyledLoadingBar } from './Loading.styles';
 
-type LoadingProps = {
-  transitionDelay?: string;
-};
-
-type LoadingType = (props: LoadingProps) => JSX.Element;
-
-export const Loading: LoadingType = (props) => {
+export const Loading = (): JSX.Element => {
   const loading = useStoreState((state) => state.api.loading);
-  const { transitionDelay = '800ms' } = props;
 
   return (
     <Fade
       in={loading}
-      style={{
-        transitionDelay,
-      }}
+      timeout={{ enter: 0, exit: 200 }}
+      style={{ transitionDelay: loading ? `${SHOW_DELAY_MS}ms` : '0ms' }}
       unmountOnExit
     >
-      <StyledLinearProgress />
+      <StyledLoadingBar className={loading ? undefined : 'done'} />
     </Fade>
   );
 };

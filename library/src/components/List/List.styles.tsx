@@ -10,6 +10,13 @@ export const StyledList = styled(List)(({ theme }: { theme: Theme }) => {
       justifyContent: 'space-between',
       paddingInlineStart: 'var(--spacing-md)',
     },
+    '& .card footer': {
+      borderTop: '1px solid var(--color-border)',
+    },
+    '& .MuiTablePagination-root, & .MuiTablePagination-selectLabel, & .MuiTablePagination-displayedRows':
+      {
+        fontSize: '0.8125rem',
+      },
     '& .pagination': {
       flexGrow: '1',
       display: 'flex',

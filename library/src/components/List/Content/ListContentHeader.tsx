@@ -19,6 +19,7 @@ import EntityService, {
 } from '../../../services/entity/EntityService';
 import _ from '../../../services/translations/translate';
 import { ContentFilterDialog } from '../Filter/ContentFilterDialog';
+import { hasFilters } from '../List.helpers';
 import DeleteRowsButton from './CTA/DeleteRowsButton';
 import { StyledActionButtonContainer, StyledLink } from './ListContent.styles';
 import { MultiselectMoreChildEntityLinks } from './Shared/MultiselectMoreChildEntityLinks';
@@ -95,7 +96,7 @@ const ListContentHeader = (
           <Badge
             color='error'
             variant='dot'
-            invisible={!mobile || queryStringCriteria.length == 0}
+            invisible={!mobile || !hasFilters(queryStringCriteria)}
           >
             <TonalButton onClick={handleOpenMenu}>
               <TuneRoundedIcon />

@@ -122,6 +122,7 @@ OutlinedButton.displayName = 'OutlinedButton';
 const StyledOutlinedButton = styled(OutlinedButton)(() => {
   return {
     ...(sharedButtonStyles as any),
+    paddingInline: 'var(--spacing-lg)',
     backgroundColor: 'transparent',
     color: 'var(--color-text)',
     border: '1px solid currentColor',
@@ -140,6 +141,7 @@ SolidButton.displayName = 'SolidButton';
 const StyledSolidButton = styled(SolidButton)(() => {
   return {
     ...(sharedButtonStyles as any),
+    paddingInline: 'var(--spacing-lg)',
     backgroundColor: 'var(--color)',
     color: 'var(--color-button)',
     boxShadow: '0px 0px transparent',

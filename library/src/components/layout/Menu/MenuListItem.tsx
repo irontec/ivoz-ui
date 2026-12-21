@@ -1,40 +1,36 @@
-import {
-  ListItemButton,
-  ListItemIcon,
-  ListItemText,
-  Tooltip,
-} from '@mui/material';
+import { ListItemButton, ListItemIcon, ListItemText } from '@mui/material';
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useStoreActions } from 'store';
-import { MenuListItemIcon } from './MenuListItemIcon';
-import { BaseSyntheticEvent } from 'react';
+import isCurrentPath from './isCurrentPath';
+import setTitleFromText from './setTitleFromText';
+import { BaseSyntheticEvent, MouseEvent } from 'react';
 
 type MenuListItemProps = {
   path: string;
   icon: React.ReactNode;
   text: React.ReactNode;
   className?: string;
+  collapsed: boolean;
 };
 
 export default function MenuListItem(
   props: MenuListItemProps
 ): JSX.Element | null {
-  const { path, icon, text, className } = props;
+  const { path, icon, text, className, collapsed } = props;
   const navigate = useNavigate();
   const hideMenu = useStoreActions((actions) => actions.menu.hide);
 
-  const currentPath = location.href;
-  const baseHref = document.querySelector('base')?.href.slice(0, -1) || '';
-  const targetPath = baseHref + path;
-
-  const selected =
-    currentPath === targetPath || currentPath.indexOf(`${targetPath}/`) === 0;
+  const { pathname } = useLocation();
+  const selected = isCurrentPath(pathname, path);
 
   const href = `${process.env.BASE_URL}${path}`.replace('//', '/');
 
   return (
     <ListItemButton
+      onMouseEnter={(event: MouseEvent<HTMLElement>) =>
+        setTitleFromText(event.currentTarget, collapsed)
+      }
       component='a'
       href={href}
       className={className}
@@ -52,11 +48,7 @@ export default function MenuListItem(
         });
       }}
     >
-      <ListItemIcon>
-        <Tooltip title={text as string} placement='left-end'>
-          <MenuListItemIcon icon={icon} />
-        </Tooltip>
-      </ListItemIcon>
+      <ListItemIcon>{icon}</ListItemIcon>
       <ListItemText primary={text} />
     </ListItemButton>
   );

@@ -2,7 +2,10 @@
 
 import queryString from 'query-string';
 import { KeyValList } from '../../services/api/ParsedApiSpecInterface';
-import { CriteriaFilterValues } from './Filter/ContentFilterDialog';
+import {
+  CriteriaFilterValue,
+  CriteriaFilterValues,
+} from './Filter/ContentFilterDialog';
 import { SearchFilterType } from './Filter/icons/FilterIconFactory';
 
 export const criteriaToArray = (where: CriteriaFilterValues): Array<string> => {
@@ -34,6 +37,26 @@ export const criteriaToArray = (where: CriteriaFilterValues): Array<string> => {
 
   return searchArguments;
 };
+
+export const encodeCriteria = (
+  criteria: CriteriaFilterValues
+): CriteriaFilterValues =>
+  criteria.map((row) => ({
+    ...row,
+    value: encodeURIComponent(row.value),
+  }));
+
+export const isFilter = ({ name }: CriteriaFilterValue): boolean =>
+  !name.startsWith('_');
+
+export const hasFilters = (criteria: CriteriaFilterValues): boolean =>
+  criteria.some(isFilter);
+
+export const criteriaToQuerystring = (where: CriteriaFilterValues): string =>
+  criteriaToArray(where).join('&');
+
+export const getTotalItems = (headers?: Record<string, string>): number =>
+  Number(headers?.['x-total-items'] ?? 0);
 
 export const queryStringToCriteria = (): CriteriaFilterValues => {
   return stringToCriteria(location.search);

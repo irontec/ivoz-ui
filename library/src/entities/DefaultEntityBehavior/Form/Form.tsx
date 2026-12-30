@@ -260,7 +260,7 @@ const Form: EntityFormType = (props) => {
 
           formik.handleSubmit(e);
         }}
-        style={{ display: 'flex', flexDirection: 'column', gap: '40px' }}
+        style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}
       >
         {groups.map((group, idx: number) => {
           const fields = group.fields as Array<FieldsetGroupsField>;

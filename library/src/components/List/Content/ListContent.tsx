@@ -17,6 +17,7 @@ import ListContentHeader from './ListContentHeader';
 import { StyledContentTable } from './Table/ContentTable.styles';
 import useMultiselectState from './Table/hook/useMultiselectState';
 import { StyledEmpty } from './Empty.styles';
+import { StyledNoResults } from './NoResults.styles';
 
 export interface ListContentProps {
   childEntities: Array<RouteMapItem>;
@@ -62,6 +63,8 @@ const ListContent = (
     setSelectedValues(rowIds);
   };
 
+  const noResults = !rows.length;
+
   const parentRow = useStoreState((state) => state.list.parentRow);
   const setParentRow = useStoreActions((state) => state.list.setParentRow);
   const apiGet = useStoreActions((actions) => {
@@ -96,6 +99,19 @@ const ListContent = (
   if (empty) {
     return <StyledEmpty entityService={entityService} className={className} />;
   }
+
+  const footer = (
+    <Box component={'footer'}>
+      {mobile && (
+        <a onClick={selectAllHandler} className='link'>
+          {_('Select all')}
+        </a>
+      )}
+      <Box className='pagination'>
+        <Pagination listRef={listRef} />
+      </Box>
+    </Box>
+  );
 
   return (
     <>
@@ -156,18 +172,11 @@ const ListContent = (
               />
             </Box>
           )}
+          {noResults && <StyledNoResults />}
+          {!mobile && !noResults && footer}
         </Box>
       </Box>
-      <Box component={'footer'}>
-        {mobile && (
-          <a onClick={selectAllHandler} className='link'>
-            {_('Select all')}
-          </a>
-        )}
-        <Box className='pagination'>
-          <Pagination listRef={listRef} />
-        </Box>
-      </Box>
+      {mobile && !noResults && footer}
     </>
   );
 };

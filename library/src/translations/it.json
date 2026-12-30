@@ -6,10 +6,11 @@
   "Apply": "Apply",
   "Between": "Between",
   "Cancel": "Cancel",
-  "Clear all filters": "Clear all filters",
+  "Clear all filters": "Cancella tutti i filtri",
   "Close": "Close",
   "Contains": "Contains",
   "Delete": "Delete",
+  "Documentation": "Documentazione",
   "Does not Equal": "Does not Equal",
   "Edit": "Edit",
   "Ends with": "Ends with",
@@ -43,6 +44,7 @@
   "Sign In": "Sign In",
   "Starts with": "Starts with",
   "This change will affect": "Questa modifica influirà",
+  "Toggle side menu": "Mostra o nascondi il menu laterale",
   "True": "True",
   "Type to load more options": "Digita per caricare più opzioni",
   "Type to search": "Digita per cercare",
@@ -58,7 +60,6 @@
   "entities": "entità",
   "invalid pattern": "invalid pattern",
   "required value": "required value",
-  "settings": "Impostazioni",
   "Version": "Versione",
-  "{{username}} account settings": "{{username}} account settings"
+  "No results found": "Nessun risultato trovato"
 }

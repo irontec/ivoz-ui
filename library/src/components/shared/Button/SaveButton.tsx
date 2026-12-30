@@ -29,9 +29,13 @@ export default styled(SaveButton)(() => {
   return {
     display: 'flex',
     justifyContent: 'flex-end',
-    gap: '20px',
+    gap: '12px',
     '& button': {
-      width: '160px',
+      height: '36px',
+      minWidth: '144px',
+      padding: '0 var(--spacing-xl)',
+      textTransform: 'none',
+      fontWeight: 600,
     },
   };
 });

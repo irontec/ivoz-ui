@@ -18,7 +18,8 @@ class ApiClient {
     endpoint: string,
     params: KeyValList,
     callback: AsyncFunction,
-    cancelToken?: CancelToken
+    cancelToken?: CancelToken,
+    ignoreForbidden?: boolean
   ): Promise<AxiosResponse<any> | undefined> {
     try {
       const response = await axios.get(ApiClient.API_URL + endpoint, {
@@ -43,7 +44,9 @@ class ApiClient {
 
       const axiosError = error as AxiosError;
       if (axiosError?.response?.status === 403) {
-        await callback([], axiosError.response.headers);
+        if (!ignoreForbidden) {
+          await callback([], axiosError.response.headers);
+        }
         return undefined;
       }
 

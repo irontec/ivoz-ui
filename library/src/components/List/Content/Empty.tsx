@@ -36,14 +36,10 @@ export const Empty = (props: EmptyProps): JSX.Element => {
   );
 
   return (
-    <Fade
-      in={true}
-      style={{
-        transitionDelay: '750ms',
-      }}
-      unmountOnExit
-    >
-      <section className={className}>
+    <Fade in={true} unmountOnExit>
+      <section
+        className={className ? `${className} empty-state` : 'empty-state'}
+      >
         <img src='assets/img/empty.svg' alt='' />
         <h3>{_('No {{entity}} yet', { entity: pluralTitle })}</h3>
         <p>

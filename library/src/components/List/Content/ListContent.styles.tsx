@@ -63,8 +63,12 @@ export const ListContentStyler = ({ theme }: { theme: Theme }) => {
       },
     },
 
+    '& .card .list-content-header': {
+      marginBottom: 'var(--spacing-md)',
+    },
+
     '& .card': {
-      paddingBottom: 0,
+      padding: 'var(--spacing-md) var(--spacing-md) 0',
       [theme.breakpoints.down('md')]: {
         paddingBlock: 0,
       },
@@ -83,6 +87,7 @@ export const StyledActionButtonContainer = styled('div')(() => {
       '& button': {
         height: '40px',
         minWidth: '40px',
+        paddingInline: 'var(--spacing-sm)',
       },
     },
   };

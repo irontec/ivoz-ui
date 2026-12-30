@@ -14,8 +14,11 @@ export const StyledGroupLegend = styled((props: StyledGroupLegendProps) => {
   );
 })(() => {
   return {
-    marginBottom: '40px',
-    paddingBottom: '10px',
+    marginBottom: '16px',
+    paddingBottom: '8px',
+    fontSize: '0.9375rem',
+    fontWeight: 600,
+    color: 'var(--color-title)',
     borderBottom: '1px solid var(--color-border)',
   };
 });
@@ -27,15 +30,14 @@ interface StyledGroupGridProps {
 export const StyledGroupGrid = styled((props: StyledGroupGridProps) => {
   const { children, className } = props;
   return (
-    <Grid container spacing={3} className={className}>
+    <Grid container spacing={2} className={className}>
       {children}
     </Grid>
   );
-})(({ theme }) => {
+})(() => {
   return {
-    [theme.breakpoints.up('md')]: {
-      paddingLeft: '15px',
+    '& label': {
+      fontWeight: 500,
     },
-    marginBottom: '15px',
   };
 });

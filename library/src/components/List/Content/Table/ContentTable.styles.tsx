@@ -17,33 +17,67 @@ export const StyledContentTable = styled(ContentTable)(() => {
   return {
     width: '100%',
 
-    '& th': {
+    '& thead th': {
+      backgroundColor:
+        'color-mix(in srgb, var(--color-button) 50%, var(--color-background))',
       color: 'var(--color-text)',
-      fontWeight: 'normal',
-      fontSize: '15px',
+      fontWeight: 700,
+      fontSize: '0.8125rem',
       whiteSpace: 'nowrap',
+      height: '44px',
+      '& .Mui-active': {
+        color: 'var(--color-title)',
+      },
+    },
+    '& thead th:first-of-type': {
+      borderRadius: '6px 0 0 6px',
+    },
+    '& thead th:last-of-type': {
+      borderRadius: '0 6px 6px 0',
     },
     '& tbody': {
       '& tr': {
         borderTop: '1px solid var(--color-border)',
       },
+      '& tr:first-of-type': {
+        borderTop: 0,
+      },
       '& tr:hover': {
-        backgroundColor: 'var(--color-primary-tonal)',
+        backgroundColor: 'var(--color-background)',
       },
       '& td': {
-        fontSize: '16px',
+        fontSize: '0.875rem',
+        height: '48px',
       },
     },
     '& .MuiTableCell-root': {
       border: 0,
-      padding: '8px',
-      paddingInline: 'var(--spacing-md)',
+      padding: '4px 16px',
+    },
+    '& .MuiTableCell-root:has(> .MuiCheckbox-root)': {
+      width: '1%',
+      padding: '0 4px 0 8px',
+    },
+    '& .MuiCheckbox-root .MuiSvgIcon-root': {
+      fontSize: '1.25rem',
     },
     '& .actions-cell': {
       display: 'flex',
-      gap: 'var(--spacing-sm)',
+      gap: 'var(--spacing-xs)',
       alignItems: 'center',
       justifyContent: 'flex-end',
+      '& .MuiButton-root': {
+        width: '32px',
+        height: '32px',
+        minWidth: '32px',
+        padding: 0,
+      },
+      '& .MuiButton-root:not(:hover)': {
+        background: 'transparent',
+      },
+      '& .MuiButton-root svg': {
+        fontSize: '1.125rem',
+      },
     },
   };
 });
